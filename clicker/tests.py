@@ -8,12 +8,12 @@ from .models import ClickScore
 
 User = get_user_model()
 
-PASSWORD = "Password"
+PASSWORD = "StrongPass-123"
 
 
 @pytest.fixture
 def user(db):
-    return User.objects.create_user(username="bob", password=PASSWORD)
+    return User.objects.create_user(username="alice", password=PASSWORD)
 
 
 @pytest.fixture

@@ -11,12 +11,25 @@ pipeline{
                 """
             }
         }
+        stage("Make test db"){
+            steps{
+                sh"""
+                . .venv/bin/activate
+                python manage.py migrate
+                """
+            }
+        }
         stage("Tests"){
             steps{
                 sh"""
                 . .venv/bin/activate
                 pytest
                 """
+            }
+        }
+        post{
+            always{
+                sh 'rm -f *.sqlite3'
             }
         }
     }

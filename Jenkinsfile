@@ -26,11 +26,12 @@ pipeline{
                 pytest
                 """
             }
-        }
-        post{
-            always{
-                sh 'rm -f *.sqlite3'
+            post{
+                always{
+                    sh 'rm -f *.sqlite3'
+                }
             }
         }
+        
     }
 }
